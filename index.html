@@ -7,7 +7,6 @@
 <meta name="description" content="adifiv: активация карт в Telegram-профиле за 15 звёзд, 0,1 грамма = 15 звёзд. Отзывы и скриншоты в канале @adifivton." />
 <meta property="og:title" content="adifiv — активация карт в Telegram-профиле" />
 <meta property="og:description" content="Цены в звёздах Telegram. Отзывы и скриншоты в канале @adifivton." />
-<meta property="og:image" content="https://adifiv.github.io/ava.jpg" />
 <meta name="theme-color" content="#000000" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +16,7 @@
 :root{
   --bg:#fff; --fg:#0a0a0a; --mid:#555; --line:rgba(0,0,0,.14); --card:#f4f4f4;
   color-scheme:light;
+  box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:'Unbounded',sans-serif;font-weight:700;line-height:1.12;let
 .hero{text-align:center;padding:48px 0 70px;display:flex;flex-direction:column;align-items:center}
 .ava{position:relative;width:136px;height:136px;margin-bottom:26px}
 .ava::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--fg),transparent 45%,var(--fg));animation:turn 6s linear infinite}
-.ava img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;object-position:center 52%;border:4px solid var(--bg);filter:grayscale(1)}
+.ava img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;border:4px solid var(--bg);filter:grayscale(1)}
 @keyframes turn{to{transform:rotate(360deg)}}
 .handle{color:var(--mid);font-weight:700;margin-bottom:14px}
 h1{font-size:clamp(2rem,6.4vw,3.8rem);max-width:15em;margin-bottom:20px}
@@ -98,9 +98,75 @@ footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mid);fon
 
   <main>
     <div class="hero">
-      <div class="ava"><img src="ava.jpg" alt="Аватар adifiv" /></div>
+      <div class="ava"><img src="data:image/jpeg;base64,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" alt="Аватар adifiv" /></div>
       <div class="handle">@adifiv</div>
       <h1>Активация карт в Telegram-профиле</h1>
       <p class="lead">Цены в звёздах Telegram. Отзывы и скриншоты работ выложены в канале, посмотрите их перед заказом.</p>
       <div class="btns">
-        <a class="btn solid" href="https://t.me/adifiv" target="_blank" rel="noopener noreferrer">Написать
+        <a class="btn solid" href="https://t.me/adifiv" target="_blank" rel="noopener noreferrer">Написать @adifiv</a>
+        <a class="btn line" href="https://t.me/adifivton" target="_blank" rel="noopener noreferrer">Отзывы @adifivton</a>
+      </div>
+    </div>
+
+    <section id="price">
+      <h2 class="rv">Цены</h2>
+      <p class="sub rv">Оплата звёздами Telegram. Цена фиксированная.</p>
+      <div class="prices">
+        <article class="price rv">
+          <small>Активация карты</small>
+          <div class="num">15</div>
+          <div class="unit">звёзд</div>
+          <p>Активирую карту в вашем Telegram-профиле.</p>
+        </article>
+        <article class="price rv">
+          <small>Граммы</small>
+          <div class="num">0,1</div>
+          <div class="unit">грамма = 15 звёзд</div>
+          <p>Продаю граммы: 0,1 грамма стоит 15 звёзд.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="order">
+      <h2 class="rv">Как заказать</h2>
+      <p class="sub rv">Три простых шага.</p>
+      <ol class="steps">
+        <li class="rv"><b>Напишите мне</b><span>Откройте чат с @adifiv в Telegram.</span></li>
+        <li class="rv"><b>Скажите, что нужно</b><span>Активация карты или сколько граммов.</span></li>
+        <li class="rv"><b>Оплатите звёздами</b><span>Сумму назову по прайсу выше.</span></li>
+      </ol>
+    </section>
+
+    <section id="reviews">
+      <h2 class="rv">Отзывы</h2>
+      <div class="reviews rv">
+        <p>Все отзывы клиентов и скриншоты лежат в Telegram-канале. Можно проверить всё самому до заказа.</p>
+        <a class="btn solid" href="https://t.me/adifivton" target="_blank" rel="noopener noreferrer">Открыть @adifivton</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="rv">Связь</h2>
+      <p class="sub rv">Пишите в Telegram, отвечу лично.</p>
+      <div class="links">
+        <a class="rv" href="https://t.me/adifiv" target="_blank" rel="noopener noreferrer">Написать мне <span>@adifiv</span></a>
+        <a class="rv" href="https://t.me/adifivton" target="_blank" rel="noopener noreferrer">Канал с отзывами <span>@adifivton</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© adifiv</span><span>Цены в звёздах Telegram</span></footer>
+</div>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  els.forEach(function(e,i){e.style.setProperty('--d',((i%3)*.08)+'s');io.observe(e);});
+})();
+</script>
+</body>
+</html>
